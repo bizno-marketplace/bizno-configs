@@ -19,3 +19,8 @@ spring:
           max-idle: 8
           min-idle: 2
           max-wait: 10000ms
+
+# KYC files and store logos (local disk; replace the StorageGateway with S3/MinIO in production).
+storage:
+  local:
+    base-dir: ${STORAGE_LOCAL_BASE_DIR:${user.home}/.bizno/storage/auth-service}

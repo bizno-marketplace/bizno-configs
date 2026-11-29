@@ -12,3 +12,10 @@ spring:
           auth: ${MAIL_SMTP_AUTH:false}
           starttls:
             enable: ${MAIL_SMTP_STARTTLS:false}
+# Frontend page that confirms the activation token, per app (set per environment).
+notification:
+  activation-url:
+    seller: ${ACTIVATION_URL_SELLER:http://localhost:4201/ativar}
+    buyer: ${ACTIVATION_URL_BUYER:http://localhost:4200/ativar}
+    courier: ${ACTIVATION_URL_COURIER:http://localhost:4202/ativar}
+    admin: ${ACTIVATION_URL_ADMIN:http://localhost:4203/ativar}
