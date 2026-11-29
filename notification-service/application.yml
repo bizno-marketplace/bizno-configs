@@ -7,7 +7,7 @@ spring:
     properties:
       mail:
         smtp:
-          # Off by default for the local MailHog (no auth, no TLS). For a real SMTP server
+          # Off by default for the local Mailpit (no auth, no TLS). For a real SMTP server
           # (Gmail, SES, ...) set MAIL_SMTP_AUTH=true, MAIL_SMTP_STARTTLS=true and credentials.
           auth: ${MAIL_SMTP_AUTH:false}
           starttls:
@@ -19,3 +19,5 @@ notification:
     buyer: ${ACTIVATION_URL_BUYER:http://localhost:4200/ativar}
     courier: ${ACTIVATION_URL_COURIER:http://localhost:4202/ativar}
     admin: ${ACTIVATION_URL_ADMIN:http://localhost:4203/ativar}
+  mail:
+    from: ${MAIL_FROM:Bizno <no-reply@bizno.co.mz>}

@@ -2,6 +2,11 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
+    properties:
+      hibernate:
+        # Profile tables live in their domain schema (sellers, buyers, couriers); create it if missing.
+        hbm2ddl:
+          create_namespaces: true
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/bizno?currentSchema=auth}
     driver-class-name: org.postgresql.Driver

@@ -1,6 +1,15 @@
 eureka:
   instance:
     prefer-ip-address: true
+    # Address other services use to reach this instance. Locally it is 127.0.0.1 (immune to Wi-Fi/IP
+    # changes, which left stale addresses in the registry); in Kubernetes each Deployment sets
+    # EUREKA_INSTANCE_IP from status.podIP.
+    ip-address: ${EUREKA_INSTANCE_IP:127.0.0.1}
+    # Renew often and expire fast, so an instance that died (or changed IP) leaves the registry in ~30s.
+    lease-renewal-interval-in-seconds: ${EUREKA_LEASE_RENEWAL_SECONDS:10}
+    lease-expiration-duration-in-seconds: ${EUREKA_LEASE_EXPIRATION_SECONDS:30}
+  client:
+    registry-fetch-interval-seconds: ${EUREKA_REGISTRY_FETCH_SECONDS:10}
 
 management:
   endpoints:
