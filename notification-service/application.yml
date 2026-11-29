@@ -7,6 +7,8 @@ spring:
     properties:
       mail:
         smtp:
-          auth: true
+          # Off by default for the local MailHog (no auth, no TLS). For a real SMTP server
+          # (Gmail, SES, ...) set MAIL_SMTP_AUTH=true, MAIL_SMTP_STARTTLS=true and credentials.
+          auth: ${MAIL_SMTP_AUTH:false}
           starttls:
-            enable: true
+            enable: ${MAIL_SMTP_STARTTLS:false}
